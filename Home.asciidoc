@@ -79,7 +79,11 @@ Time Complexity = `O(n^3^)`
 # System Information
 
 *Processor*: 2.3 GHz 8-Core Intel Core i9 +
-*Architecture*: x86
+*Architecture*: x86 +
+*L1 Cache*: 32KB +
+*L2 Cache*: 256KB +
+*L3 Cache*: 16MB +
+*Cache Line*: 64B +
 
 TIP: Peak Performance = Frequency x cores x link:https://en.wikipedia.org/wiki/FLOPS[FLOPS per cycle]
 
