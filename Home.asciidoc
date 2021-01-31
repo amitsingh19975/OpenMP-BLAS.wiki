@@ -25,8 +25,7 @@ The vector inner product is an operation that takes the equal length of the sequ
 
 Let the length of the vector be `n.`
 
-The number of operations = `2n.`
-
+The number of operations = `2n.` +
 Time Complexity = `O(n)`
 
 The result of the inner product is simply a scalar since it is a contraction operation.
@@ -65,7 +64,7 @@ Time Complexity = `O(n^2^)`
 
 The multiplication of the matrix and matrix gives another matrix as the operation's output. 
 
-Let the matrix be of dimension `n x k`, and the other matrix be of dimension 'k x m'.
+Let the matrix be of dimension `n x k`, and the other matrix is of dimension 'k x m'.
 
 .Layout to keep in mind:
 * Same Layout
@@ -76,3 +75,14 @@ The number of operations = `2nmk.`
 For worst case `n` = `m` = `k`
 
 Time Complexity = `O(n^3^)`
+
+# System Information
+
+*Processor*: 2.3 GHz 8-Core Intel Core i9 +
+*Architecture*: x86
+
+TIP: Peak Performance = Frequency x cores x link:https://en.wikipedia.org/wiki/FLOPS[FLOPS per cycle]
+
+*Peak Performance (FP32)*: 588.8 GFLOPS ( 2.3 x 8 x 32 ) +
+*Peak Performance (FP64)*: 294.4 GFLOPS ( 2.3 x 8 x 16 )
+
