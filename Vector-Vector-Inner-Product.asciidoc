@@ -46,6 +46,8 @@ for(auto i = 0ul; i < N; ++i){
 }
 ----
 
+image::https://github.com/amitsingh19975/OpenMP-BLAS/tree/master/assets/dot_product/vanilla_same_layout_float.png[vanilla_same_layout_float]
+
 .Different Layout
 [source,cpp]
 ----
