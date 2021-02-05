@@ -18,18 +18,18 @@ The main issue with this type of approach: +
 * Debugging is hard +
 * Sometimes lead to micro-optimization or worst performance than the compiler +
 
-= OpenMP Implementaion
+=== OpenMP Implementaion
 
 We have to optimize the code for the two layouts: the same layout and the different layout. The same layout vectors have the best cache locality than the different layout vectors because they both are linearly stridden arrays in memory. Each element is mapped into the same offset in the other vector, and each element is read once. The elements are linearly stridden with the distance of one. The cache predictor can get the next cache line from memory and increases the hit ratio compared to the different layout vectors.
 
 OpenMP is a tool that gives the compiler more information about the code without going down to the assembly and losing portability.
 The more information the compiler has the better code emission will be.
 
-= Flame Blis
+=== Flame Blis
 
 This is another library with hand-optimized routines similar to the OpenBLAS and struggle with the same issues which plagues the OpenBLAS. This library tries to modernise the BLAS interface and improves upon the other BLAS libraries.
 
-= Eigen
+=== Eigen
 
 Eigen is a high-level C++ library of template headers for linear algebra, matrix and vector operations, geometrical transformations, numerical solvers and related algorithms. Similar to Boost.ublas, this library also provides the abstraction but it is highly optimized and provides a wide variety of operations. This library also relies on the auto-vectorization for inner product and puts it on the compiler dependent column for performance.
 
