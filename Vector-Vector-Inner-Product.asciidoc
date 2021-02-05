@@ -20,7 +20,7 @@ The main issue with this type of approach: +
 
 = OpenMP Implementaion
 
-We have to optimize the code for the two layouts, which are the same layout and the different layout. The same layout vectors have the best cache locality than the different layout vectors because they both are linearly stridden arrays in memory. Each element is mapped into the same offset in the other vector, and each element is read once. The elements are linearly stridden with the distance of one. The cache predictor can get the next cache line from memory and increases the hit ratio compared to the different layout vectors.
+We have to optimize the code for the two layouts: the same layout and the different layout. The same layout vectors have the best cache locality than the different layout vectors because they both are linearly stridden arrays in memory. Each element is mapped into the same offset in the other vector, and each element is read once. The elements are linearly stridden with the distance of one. The cache predictor can get the next cache line from memory and increases the hit ratio compared to the different layout vectors.
 
 [NOTE]
 ====
@@ -33,6 +33,8 @@ dot(v1,v2) = dot(v2,v1)
 == Approches
 
 === Vanilla implementation
+
+This implementation does not rely on any optimization, not even on auto-vectorization; it is also used as the baseline for speedup calculation, how much performance we gain with a different implementation.
 
 .Same Layout
 [source,cpp]
@@ -53,36 +55,16 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 [source,cpp]
 ----
 // N : Number of elements in vector
-// W : Stride of the second vector
 // a : Pointer to the first vector
 // b : Pointer to the second vector
 // out: output variable
 for(auto i = 0ul; i < N; ++i){
-    out += a[i] * b[i * W];
+    out += a[i] * b[i];
 }
 ----
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/vanilla_different_layout_float.png["vanilla_different_layout_float", width=400]
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/vanilla_different_layout_double.png["vanilla_different_layout_double", width=400]
-
-.Performance Metric
-|===========================
-^.^|Implementation ^.^|Data Type ^.^|Layout ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max Peak Utilization(%) ^.^| Average Peak Utilization(%)
-
-.4+^.^|Vanilla .2+^.^|Float ^.^|Same ^.^|74.6353 ^.^|61.8721 ^.^|12.6758 ^.^|10.5082
-^.^|Different ^.^|44.631 ^.^|37.4739 ^.^|7.57999 ^.^|6.36446
-.2+^.^|Double ^.^|Same ^.^|34.1078 ^.^|29.6039 ^.^|5.79277 ^.^|5.02784
-^.^|Different ^.^|35.9116 ^.^|32.2982 ^.^|6.09912 ^.^|5.48544
-
-.2+^.^|UBLAS ^.^|Float ^.^|Same ^.^|63.1363 ^.^|49.2596 ^.^|10.7229 ^.^|8.36611
-    ^.^|Double ^.^|Same ^.^|30.9503 ^.^|27.8067 ^.^|5.2565 ^.^|4.7226
-
-.4+^.^|OpenBLAS .2+^.^|Float ^.^|Same ^.^|328.293 ^.^|208.684 ^.^|55.7562 ^.^|35.4423
-^.^|Different ^.^|320.394 ^.^|183.912 ^.^|54.4147 ^.^|31.2351
-.2+^.^|Double ^.^|Same ^.^|152.683 ^.^|104.693 ^.^|25.9312 ^.^|17.7807
-^.^|Different ^.^|134.125 ^.^|94.3127 ^.^|22.7795 ^.^|16.0178
-
-|===========================
 
 === SIMD using OpenMP
 
@@ -94,7 +76,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 // b : Pointer to the second vector
 // alignment: alignment of the type
 // out: output variable
-#pragma omp simd reduction(+:sum) safelen(16) aligned(a,b:alignment)
+#pragma omp simd
 for(auto i = 0ul; i < N; ++i){
     out += a[i] * b[i];
 }
@@ -107,39 +89,18 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 [source,cpp]
 ----
 // N : Number of elements in vector
-// W : Stride of the second vector
 // a : Pointer to the first vector
 // b : Pointer to the second vector
 // alignment: alignment of the type
 // out: output variable
-#pragma omp for simd safelen(16) schedule(simd:static) aligned(a,b:alignment)
+#pragma omp simd
 for(auto i = 0ul; i < N; ++i){
-    out += a[i] * b[i * W];
+    out += a[i] * b[i];
 }
 ----
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/simd_different_layout_float.png["simd_different_layout_float", width=400]
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/simd_different_layout_double.png["simd_different_layout_double", width=400]
-
-.Performance Metric
-|===========================
-^.^|Implementation ^.^|Data Type ^.^|Layout ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max Peak Utilization(%) ^.^| Average Peak Utilization(%)
-
-.4+^.^|OpenMP SIMD .2+^.^|Float ^.^|Same ^.^|127.356 ^.^|101.439 ^.^|21.6297 ^.^|17.228
-^.^|Different ^.^|129.152 ^.^|76.7793 ^.^|21.9348 ^.^|13.04
-.2+^.^|Double ^.^|Same ^.^|107.103 ^.^|89.1198 ^.^|18.1901 ^.^|15.1358
-^.^|Different ^.^|92.4939 ^.^|68.4887 ^.^|15.7089 ^.^|11.6319
-
-.2+^.^|UBLAS ^.^|Float ^.^|Same ^.^|63.1363 ^.^|49.2596 ^.^|10.7229 ^.^|8.36611
-    ^.^|Double ^.^|Same ^.^|30.9503 ^.^|27.8067 ^.^|5.2565 ^.^|4.7226
-
-.4+^.^|OpenBLAS .2+^.^|Float ^.^|Same ^.^|328.293 ^.^|208.684 ^.^|55.7562 ^.^|35.4423
-^.^|Different ^.^|320.394 ^.^|183.912 ^.^|54.4147 ^.^|31.2351
-.2+^.^|Double ^.^|Same ^.^|152.683 ^.^|104.693 ^.^|25.9312 ^.^|17.7807
-^.^|Different ^.^|134.125 ^.^|94.3127 ^.^|22.7795 ^.^|16.0178
-
-|===========================
-
 
 === Parallelism using OpenMP
 
@@ -157,6 +118,7 @@ for(auto i = 0ul; i < N; ++i){
 ----
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/parallel_same_layout_float.png["parallel_same_layout_float", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/parallel_same_layout_double.png["parallel_same_layout_float", width=400]
 
 .Different Layout
 [source,cpp]
@@ -173,3 +135,43 @@ for(auto i = 0ul; i < N; ++i){
 ----
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/parallel_different_layout_float.png["parallel_different_layout_float", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/parallel_different_layout_double.png["parallel_different_layout_float", width=400]
+
+.Performance Metric
+|===========================
+^.^|Implementation ^.^|Data Type ^.^|Layout ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp ^.^|Avg SpeedUp ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%) 
+
+.4+^.^|Vanilla .2+^.^|Float ^.^|Same ^.^|10.1587 ^.^|8.57713 ^.^|1 ^.^|1 ^.^|1.72533 ^.^|1.45671
+^.^|Different ^.^|10.1587 ^.^|8.57713 ^.^|1 ^.^|1 ^.^|1.72533 ^.^|1.45671
+.2+^.^|Double ^.^|Same ^.^|10.1541 ^.^|9.90228 ^.^|1 ^.^|1 ^.^|1.72455 ^.^|1.68177
+^.^|Different ^.^|10.1541 ^.^|9.90228 ^.^|1 ^.^|1 ^.^|1.72455 ^.^|1.68177
+
+.4+^.^|OpenMP SIMD .2+^.^|Float ^.^|Same ^.^|388.387 ^.^|258.73 ^.^|52.9434 ^.^|40.4124 ^.^|65.9625 ^.^|43.9419
+^.^|Different ^.^|393.793 ^.^|264.579 ^.^|51.1056 ^.^|41.3765 ^.^|66.8806 ^.^|44.9353
+.2+^.^|Double ^.^|Same ^.^|245.797 ^.^|164.326 ^.^|28.5467 ^.^|20.9047 ^.^|41.7454 ^.^|27.9086
+^.^|Different ^.^|242.222 ^.^|160.023 ^.^|29.6568 ^.^|22.0446 ^.^|41.1383 ^.^|27.1779
+
+.4+^.^|OpenMP Parallel .2+^.^|Float ^.^|Same ^.^|3.1722 ^.^|2.25577 ^.^|0.38841 ^.^|0.286727 ^.^|0.538757 ^.^|0.383113
+^.^|Different ^.^|3.19817 ^.^|2.24594 ^.^|0.391539 ^.^|0.306834 ^.^|0.543167 ^.^|0.381444
+.2+^.^|Double ^.^|Same ^.^|3.21038 ^.^|2.25038 ^.^|0.372935 ^.^|0.298482 ^.^|0.545241 ^.^|0.382199
+^.^|Different ^.^|3.24329 ^.^|2.27595 ^.^|0.397087 ^.^|0.308783 ^.^|0.55083 ^.^|0.38654
+
+.2+^.^|UBLAS ^.^|Float ^.^|Same ^.^|381.795 ^.^|256.253 ^.^|52.7085 ^.^|38.3543 ^.^|64.8429 ^.^|43.5211
+    ^.^|Double ^.^|Same ^.^|219.515 ^.^|146.069 ^.^|25.4943 ^.^|18.5822 ^.^|37.2818 ^.^|24.8079
+
+.4+^.^|OpenBLAS .2+^.^|Float ^.^|Same ^.^|365.82 ^.^|247.41 ^.^|50.8117 ^.^|39.2365 ^.^|62.1298 ^.^|42.0193
+^.^|Different ^.^|377.753 ^.^|255.269 ^.^|49.024 ^.^|39.9205 ^.^|64.1564 ^.^|43.3541
+.2+^.^|Double ^.^|Same ^.^|236.601 ^.^|155.658 ^.^|27.4787 ^.^|19.8021 ^.^|40.1836 ^.^|26.4364
+^.^|Different ^.^|200.649 ^.^|135.608 ^.^|24.5667 ^.^|18.6812 ^.^|34.0776 ^.^|23.0312
+
+
+.4+^.^|Blis .2+^.^|Float ^.^|Same ^.^|330.66 ^.^|217.243 ^.^|45.7818 ^.^|33.7187 ^.^|56.1585 ^.^|36.8959
+^.^|Different ^.^|331.256 ^.^|217.313 ^.^|42.9897 ^.^|33.9848 ^.^|56.2596 ^.^|36.9078
+.2+^.^|Double ^.^|Same ^.^|210.732 ^.^|146.352 ^.^|24.4742 ^.^|18.6182 ^.^|35.79 ^.^|24.856
+^.^|Different ^.^|209.455 ^.^|141.29 ^.^|25.6449 ^.^|19.464 ^.^|35.5731 ^.^|23.9963
+
+.4+^.^|Eigen .2+^.^|Float ^.^|Same ^.^|252.508 ^.^|195.213 ^.^|34.009 ^.^|30.6249 ^.^|42.8852 ^.^|33.1543
+^.^|Different ^.^|255 ^.^|197.926 ^.^|33.0934 ^.^|30.953 ^.^|43.3084 ^.^|33.6152
+.2+^.^|Double ^.^|Same ^.^|163.675 ^.^|134.406 ^.^|19.0091 ^.^|17.0985 ^.^|27.798 ^.^|22.8271
+^.^|Different ^.^|158.317 ^.^|129.93 ^.^|19.3838 ^.^|17.899 ^.^|26.8881 ^.^|22.0669
+|===========================
