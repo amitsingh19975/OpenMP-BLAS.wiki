@@ -90,3 +90,5 @@ TIP: Peak Performance = Frequency x cores x link:https://en.wikipedia.org/wiki/F
 *Peak Performance (FP32)*: 588.8 GFLOPS ( 2.3 x 8 x 32 ) +
 *Peak Performance (FP64)*: 294.4 GFLOPS ( 2.3 x 8 x 16 )
 
+*Tool-chain* : clang 11.0.0
+
