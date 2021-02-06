@@ -64,7 +64,7 @@ Time Complexity = `O(n^2^)`
 
 The multiplication of the matrix and matrix gives another matrix as the operation's output. 
 
-Let the matrix be of dimension `n x k`, and the other matrix is of dimension 'k x m'.
+Let the matrix be of dimension `n x k`, and the other matrix is of dimension `k x m`.
 
 .Layout to keep in mind:
 * Same Layout
