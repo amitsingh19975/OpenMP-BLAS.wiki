@@ -31,7 +31,7 @@ This is another library with hand-optimized routines similar to the OpenBLAS and
 
 === Eigen
 
-Eigen is a high-level C++ library of template headers for linear algebra, matrix and vector operations, geometrical transformations, numerical solvers and related algorithms. Similar to Boost.ublas, this library also provides the abstraction but it is highly optimized and provides a wide variety of operations. This library also relies on the auto-vectorization for inner product and puts it on the compiler dependent column for performance.
+Eigen is a high-level C++ library of template headers for linear algebra, matrix and vector operations, geometrical transformations, numerical solvers and related algorithms. Similar to Boost.ublas, this library also provides the abstraction but it is highly optimized and provides a wide variety of operations. This library does not rely on the auto-vectorization for the inner product but on compiler intrinsic.
 
 If the compiler does not support auto-vectorization then we will be getting the worst performance compared to hand-optimized libraries.
 
