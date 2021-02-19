@@ -17,12 +17,6 @@ TIP: Benchmarking of the operations will contain the comparison between our arch
 
 The vector inner product is an operation that takes the equal length of the sequence and gives the algebraic sum of the product.
 
-.The implementation of the algorithm is easy, but we need to keep two things in mind:
-* Vectors with the same layout
-** It has a great cache locality
-* Vectors with different layout
-** Poor cache locality because each element of a column or row is at some stridden position.
-
 Let the length of the vector be `n.`
 
 The number of operations = `2n.` +
@@ -33,10 +27,6 @@ The result of the inner product is simply a scalar since it is a contraction ope
 # Vector-Vector Outer Product
 
 The outer product of two vectors is a matrix. If the first vector has a dimension `n` and the second vector has a dimension `m` then the matrix has the dimension `n x m`.
-
-.Similar to the inner product, we also need two implementations:
-* Same Layout
-* Different Layout
 
 The number of operations = `2nm.`
 
