@@ -8,7 +8,7 @@ This implementation's performance is worst if we disable auto-vectorization and 
 
 === OpenBLAS
 
-It is implemented using hand optimizing the code in assembly or using the compiler intrinsics for each architecture of processors, making it independent of the compiler. If you use a compiler that cannot use vectorization, it does not hurt the performance. In most cases, it is much faster than the compiler emitted instructions but makes it vulnerable to high maintenance and always on the new architecture lookout. The other problem arises when the developer has to implement the algorithm for architecture; he needs to understand the architecture's inner workings; in most cases, the vendors do not reveal all the instruction sets. Some inner working is hidden from the general public.
+It is implemented using hand optimizing the code in assembly or using the compiler intrinsics for each processor's architecture, making it independent of the compiler. If you use a compiler that cannot use vectorization, it does not hurt the performance. In most cases, it is much faster than the compiler emitted instructions but makes it vulnerable to high maintenance and always on the new architecture lookout. The other problem arises when the developer has to implement the algorithm for architecture; he needs to understand the architecture's inner workings; in most cases, the vendors do not reveal all the instruction sets. Some inner working is hidden from the general public.
 
 The main issue with this type of approach: +
 * Deep understanding of the architecture +
@@ -23,7 +23,7 @@ The main issue with this type of approach: +
 We have to optimize the code for the two layouts: the same layout and the different layout. The same layout vectors have the best cache locality than the different layout vectors because they both are linearly stridden arrays in memory. Each element is mapped into the same offset in the other vector, and each element is read once. The elements are linearly stridden with the distance of one. The cache predictor can get the next cache line from memory and increases the hit ratio compared to the different layout vectors.
 
 OpenMP is a tool that gives the compiler more information about the code without going down to the assembly and losing portability.
-The more information the compiler has the better code emission will be.
+The more information the compiler has, the better the code emission will be.
 
 === Flame Blis
 
@@ -31,7 +31,7 @@ This is another library with hand-optimized routines similar to the OpenBLAS and
 
 === Eigen
 
-Eigen is a high-level C++ library of template headers for linear algebra, matrix and vector operations, geometrical transformations, numerical solvers and related algorithms. Similar to Boost.ublas, this library also provides the abstraction but it is highly optimized and provides a wide variety of operations. This library does not rely on the auto-vectorization for the inner product but on compiler intrinsic. Because it relies on compiler intrinsic it compiler does not play a huge role in optimization which makes it harder to maintain and integrate new algorithm.
+Eigen is a high-level C++ library of template headers for linear algebra, matrix and vector operations, geometrical transformations, numerical solvers and related algorithms. Like Boost.ublas, this library also provides abstraction, but it is highly optimized and provides a wide variety of operations. This library does not rely on auto-vectorization for the inner product. Because it relies on compiler intrinsic, it does not play a huge role in optimization, making it harder to maintain and integrate new algorithms.
 
 [NOTE]
 ====
@@ -48,16 +48,26 @@ dot(v1,v2) = dot(v2,v1)
 - *n* is the size of the vector
 - *a* and *b* are the vector of size *n*
 - *out* is the pointer to the output
-- *wa* and *wb* are strides of a and b respectively
+- *wa* and *wb* are strides of a and b, respectively
 - *max_threads* is the user-provided thread count
 ====
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/algorithm.png["dot_prod_algorithm", width=600]
 
-.Performance Plot ( GFlops Vs Size ) [ Start : 2, End : 2^20^, Step: 1024 ]
+This algorithm has 3 sections:
+====
+1. *Sizes less than L1 cache size*: In this section, we only enable SIMD using OpenMP, which gives the best performance, and if parallelism is enabled, we drop in performance due to the overhead of creating threads, and we get the worst performance compared to all the other library.
+2. *Sizes between L1 and L3 size*: In this section, we divide the size into the chunk of L1 cache size and the chunks are distributed to different threads. In the end, we apply the algorithm defined in section one to each chunk. + 
+We get higher performance because for each chunk, the L2 cache and L3 cache data are brought to the L1 cache on different cores, and in turn, all the cores are in use, unlike section one, where only one core is in use. This gives a higher utilization rate compared to when one core was in use.
+3. *Sizes greater than L3 size*: Similar to section two, we divide the size into chunks but chunks are of L2 cache size which is an outer loop and apply the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
+==== 
+
+== Performance
+
+.GFlops Vs Size [ Start : 2, End : 2^20^, Step: 1024 ]
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/float.png["dot_prod_float", width=600]
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/double.png["dot_prod_double", width=600]
 
-.Performance Metric [ Start : 2, End : 2^20^, Step: 1024 ]
+.Metric [ Start : 2, End : 2^20^, Step: 1024 ]
 |===========================
 ^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp ^.^|Avg SpeedUp ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%) 
 
