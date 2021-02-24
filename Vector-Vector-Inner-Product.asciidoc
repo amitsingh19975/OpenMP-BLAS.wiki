@@ -61,13 +61,13 @@ We get higher performance because for each chunk, the L2 cache and L3 cache data
 3. *Sizes greater than L3 size*: Similar to section two, we divide the size into chunks but chunks are of L2 cache size which is an outer loop and apply the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
 ==== 
 
-== Performance
+== Performance [ Start : 2, End : 2^20^, Step: 1024 ] 
 
-.GFlops Vs Size [ Start : 2, End : 2^20^, Step: 1024 ]
+.GFlops Vs Size
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/float.png["dot_prod_float", width=600]
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/double.png["dot_prod_double", width=600]
 
-.Metric [ Start : 2, End : 2^20^, Step: 1024 ]
+.Metric
 |===========================
 ^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp ^.^|Avg SpeedUp ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%) 
 
