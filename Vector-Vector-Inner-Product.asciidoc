@@ -61,18 +61,49 @@ We get higher performance because for each chunk, the L2 cache and L3 cache data
 3. *Sizes greater than L3 size*: Similar to section two, we divide the size into chunks but chunks are of L2 cache size which is an outer loop and apply the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
 ==== 
 
-== Performance [ Start : 2, End : 2^20^, Step: 1024 ] 
+== Performance
 
-GFlops Vs Size [Float]
+=== Range [ Start: 2, End: 2^20^, Step: 1024 ]
+
+GFlops Vs Size
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/float.png["dot_prod_float", width=600]
-====
-GFlops Vs Size [Double]
-====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/double.png["dot_prod_double", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=600]
 ====
 
-.Metric
+Speedup with no optimization as the reference
+====
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(no_opt).png["dot_prod_float_Speedup(no_opt)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(no_opt).png["dot_prod_double_Speedup(no_opt)", width=600]
+====
+
+Speedup with OpenBlas as the reference
+====
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(openblas).png["dot_prod_float_Speedup(openblas)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(openblas).png["dot_prod_double_Speedup(openblas)", width=600]
+====
+
+=== Range [ Start: 32, End: 16382, Step: 32 ] 
+
+GFlops Vs Size
+====
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=600]
+====
+
+Speedup with no optimization as the reference
+====
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(no_opt).png["dot_prod_float_Speedup(no_opt)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(no_opt).png["dot_prod_double_Speedup(no_opt)", width=600]
+====
+
+Speedup with OpenBlas as the reference
+====
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(openblas).png["dot_prod_float_Speedup(openblas)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(openblas).png["dot_prod_double_Speedup(openblas)", width=600]
+====
+
+.Metric for Range [ Start : 2, End : 2^20^, Step: 1024 ]
 |===========================
 ^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp(no-opt as ref) ^.^|Avg SpeedUp(no-opt as ref) ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%) ^.^|Max SpeedUp(OpenBlas as ref) ^.^|Average SpeedUp(OpenBlas as ref)
 
@@ -94,3 +125,4 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 .2+^.^|Eigen ^.^|Float ^.^|30.5867 ^.^|16.521 ^.^|30.3021 ^.^|17.6342 ^.^|5.19474 ^.^|2.80588 ^.^|0.665428 ^.^|1.00343
 ^.^|Double ^.^|10.0668 ^.^|7.12124 ^.^|9.98267 ^.^|7.49516 ^.^|3.41944 ^.^|2.4189 ^.^|0.623451 ^.^|0.638853
 |===========================
+
