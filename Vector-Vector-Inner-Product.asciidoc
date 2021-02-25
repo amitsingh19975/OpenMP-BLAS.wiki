@@ -74,7 +74,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 .Metric
 |===========================
-^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp ^.^|Avg SpeedUp ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%) ^.^|Max SpeedUp(OpenBlas as ref) ^.^|Average SpeedUp(OpenBlas as ref)
+^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp(no-opt as ref) ^.^|Avg SpeedUp(no-opt as ref) ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%) ^.^|Max SpeedUp(OpenBlas as ref) ^.^|Average SpeedUp(OpenBlas as ref)
 
 .2+^.^|OpenMP ^.^|Float ^.^|88.7261 ^.^|58.5473 ^.^|87.9007 ^.^|62.4921 ^.^|15.069 ^.^|9.94349 ^.^|2.04225 ^.^|3.43816
 ^.^|Double ^.^|50.8528 ^.^|26.3965 ^.^|50.4276 ^.^|27.7825 ^.^|17.2734 ^.^|8.9662 ^.^|3.11971 ^.^|2.44757
