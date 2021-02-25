@@ -67,8 +67,8 @@ We get higher performance because for each chunk, the L2 cache and L3 cache data
 
 GFlops Vs Size
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=600]
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=500]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=500]
 ====
 
 Speedup with no optimization as the reference
