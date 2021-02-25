@@ -73,34 +73,34 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 Speedup with no optimization as the reference
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(no_opt).png["dot_prod_float_Speedup(no_opt)", width=600]
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(no_opt).png["dot_prod_double_Speedup(no_opt)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(no_opt).png["dot_prod_float_Speedup(no_opt)", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(no_opt).png["dot_prod_double_Speedup(no_opt)", width=400]
 ====
 
 Speedup with OpenBlas as the reference
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(openblas).png["dot_prod_float_Speedup(openblas)", width=600]
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(openblas).png["dot_prod_double_Speedup(openblas)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(openblas).png["dot_prod_float_Speedup(openblas)", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(openblas).png["dot_prod_double_Speedup(openblas)", width=400]
 ====
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
 
 GFlops Vs Size
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=600]
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=400]
 ====
 
 Speedup with no optimization as the reference
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(no_opt).png["dot_prod_float_Speedup(no_opt)", width=600]
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(no_opt).png["dot_prod_double_Speedup(no_opt)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(no_opt).png["dot_prod_float_Speedup(no_opt)", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(no_opt).png["dot_prod_double_Speedup(no_opt)", width=400]
 ====
 
 Speedup with OpenBlas as the reference
 ====
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(openblas).png["dot_prod_float_Speedup(openblas)", width=600]
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(openblas).png["dot_prod_double_Speedup(openblas)", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(openblas).png["dot_prod_float_Speedup(openblas)", width=400]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(openblas).png["dot_prod_double_Speedup(openblas)", width=400]
 ====
 
 .Metric for Range [ Start : 2, End : 2^20^, Step: 1024 ]
