@@ -56,7 +56,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 This algorithm has 3 sections:
 ====
 1. *Sizes less than L1 cache size*: In this section, we only enable SIMD using OpenMP, which gives the best performance, and if parallelism is enabled, we drop in performance due to the overhead of creating threads, and we get the worst performance compared to all the other library.
-2. *Sizes between L1 and L3 size*: In this section, we divide the size into the chunk of L1 cache size and the chunks are distributed to different threads. In the end, we apply the algorithm defined in section one to each chunk. + 
+2. *Sizes between L2 and L3 size*: In this section, we divide the size into the chunk of L1 cache size and the chunks are distributed to different threads. In the end, we apply the algorithm defined in section one to each chunk. + 
 We get higher performance because for each chunk, the L2 cache and L3 cache data are brought to the L1 cache on different cores, and in turn, all the cores are in use, unlike section one, where only one core is in use. This gives a higher utilization rate compared to when one core was in use.
 3. *Sizes greater than L3 size*: Similar to section two, we divide the size into chunks but chunks are of L2 cache size which is an outer loop and apply the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
 ==== 
