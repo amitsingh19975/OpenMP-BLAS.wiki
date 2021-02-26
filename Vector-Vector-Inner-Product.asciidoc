@@ -48,7 +48,6 @@ dot(v1,v2) = dot(v2,v1)
 - *n* is the size of the vector
 - *a* and *b* are the vector of size *n*
 - *out* is the pointer to the output
-- *wa* and *wb* are strides of a and b, respectively
 - *max_threads* is the user-provided thread count
 ====
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/algorithm.png["dot_prod_algorithm", width=600]
