@@ -91,7 +91,7 @@ Speedup = ( Flops of our implementation ) / ( Flops of the existing implementati
 This tells us how much CPU we are utilizing for floating-point operations when the CPU is able to compute X amount of floating-point operations.  
 
 ----
-Peak Utilization = ( Flops of our implementation ) / ( Peak Performance ) * 100
+Peak Utilization = ( Flops of the implementation ) / ( Peak Performance ) * 100
 ----
 
 = System Information
