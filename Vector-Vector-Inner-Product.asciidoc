@@ -66,33 +66,33 @@ We get higher performance because for each chunk, the L2 cache and L3 cache data
 
 ==== GFlops Vs Size
 |============
-Single-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=400] |
-
-Double-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=400]
 |============
 
+
+==== GFlops Vs Size(%)
+|============
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_GflopsVsSize_per.png["dot_prod_float_GflopsVsSize_per", width=400] |
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_GflopsVsSize_per.png["dot_prod_double_GflopsVsSize_per", width=400]
+|============
+
 ==== Speedup with respect to OpenMP Vs Size
 |============
-Single-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup(openmp).png["dot_prod_float_speedup_per(openmp)", width=400] |
-
-Double-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup(openmp).png["dot_prod_double_speedup_per(openmp)", width=400]
 |============
 
 ==== Speedup with respect to OpenMP Vs Size(%)
 |============
-Single-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup_per(openmp).png["dot_prod_float_speedup_per(openmp)", width=400] |
-
-Double-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup_per(openmp).png["dot_prod_double_speedup_per(openmp)", width=400]
 |============
@@ -101,33 +101,33 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 ==== GFlops Vs Size
 |============
-Single-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=400] |
-
-Double-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_GflopsVsSize.png["dot_prod_double_GflopsVsSize", width=400]
 |============
 
+
+==== GFlops Vs Size(%)
+|============
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize_per.png["dot_prod_float_GflopsVsSize_per", width=400] |
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_GflopsVsSize_per.png["dot_prod_double_GflopsVsSize_per", width=400]
+|============
+
 ==== Speedup with respect to OpenMP Vs Size
 |============
-Single-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(openmp).png["dot_prod_float_speedup_per(openmp)", width=400] |
-
-Double-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(openmp).png["dot_prod_double_speedup_per(openmp)", width=400]
 |============
 
 ==== Speedup with respect to OpenMP Vs Size(%)
 |============
-Single-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup_per(openmp).png["dot_prod_float_speedup_per(openmp)", width=400] |
-
-Double-Precision
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup_per(openmp).png["dot_prod_double_speedup_per(openmp)", width=400]
 |============
@@ -136,21 +136,21 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 |===========================
 ^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp(OpenMP as ref) ^.^|Avg SpeedUp(OpenMP as ref) ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%)
 
-.2+^.^|OpenMP ^.^|Float ^.^|86.1198 ^.^|54.0533 ^.^|1 ^.^|1 ^.^|14.6263 ^.^|9.18025
-^.^|Double ^.^|40.4153 ^.^|23.949 ^.^|1 ^.^|1 ^.^|13.728 ^.^|8.13486
+.2+^.^|OpenMP ^.^|Float ^.^|85.9582 ^.^|54.7368 ^.^|1 ^.^|1 ^.^|14.5989 ^.^|9.29634
+^.^|Double ^.^|48.9481 ^.^|23.7548 ^.^|1 ^.^|1 ^.^|16.6264 ^.^|8.06888
 
-.2+^.^|UBLAS ^.^|Float ^.^|32.1397 ^.^|15.2138 ^.^|0.373198 ^.^|0.281459 ^.^|5.45851 ^.^|2.58386
-^.^|Double ^.^|16.4621 ^.^|6.37093 ^.^|0.407324 ^.^|0.26602 ^.^|5.59174 ^.^|2.16404
+.2+^.^|Boost.UBLAS ^.^|Float ^.^|20.4992 ^.^|13.2452 ^.^|0.238479 ^.^|0.24198 ^.^|3.48153 ^.^|2.24953
+^.^|Double ^.^|11.586 ^.^|5.58147 ^.^|0.2367 ^.^|0.234962 ^.^|3.93547 ^.^|1.89588
 
-.2+^.^|MKL ^.^|Float ^.^|104.027 ^.^|59.1633 ^.^|1.20793 ^.^|1.09454 ^.^|17.6676 ^.^|10.0481 
-^.^|Double ^.^|43.7853 ^.^|24.7653 ^.^|1.08339 ^.^|1.03409 ^.^|14.8727 ^.^|8.41214
+.2+^.^|MKL ^.^|Float ^.^|99.87 ^.^|58.5317 ^.^|1.16184 ^.^|1.06933 ^.^|16.9616 ^.^|9.94085 
+^.^|Double ^.^|54.1943 ^.^|25.1467 ^.^|1.10718 ^.^|1.05859 ^.^|18.4084 ^.^|8.54167
 
-.2+^.^|OpenBLAS ^.^|Float ^.^|45.0238 ^.^|16.275 ^.^|0.348556 ^.^|0.248431 ^.^|5.0981 ^.^|2.28066 
-^.^|Double ^.^|15.5284 ^.^|10.4552 ^.^|0.384221 ^.^|0.43656 ^.^|5.27459 ^.^|3.55136
+.2+^.^|OpenBLAS ^.^|Float ^.^|36.2821 ^.^|15.7624 ^.^|0.42209 ^.^|0.287966 ^.^|6.16204 ^.^|2.67703 
+^.^|Double ^.^|15.5243 ^.^|10.1211 ^.^|0.317157 ^.^|0.426066 ^.^|5.27318 ^.^|3.43787
 
-.2+^.^|Blis ^.^|Float ^.^|39.4634 ^.^|16.0262 ^.^|0.458238 ^.^|0.296489 ^.^|6.70234 ^.^|2.72185 
-^.^|Double ^.^|9.47062 ^.^|6.54996 ^.^|0.234333 ^.^|0.273496 ^.^|3.21692 ^.^|2.22485
+.2+^.^|Blis ^.^|Float ^.^|40.9594 ^.^|15.7895 ^.^|0.476503 ^.^|0.288462 ^.^|6.95641 ^.^|2.68164 
+^.^|Double ^.^|9.18747 ^.^|6.43665 ^.^|0.187698 ^.^|0.270962 ^.^|3.12074 ^.^|2.18636
 
-.2+^.^|Eigen ^.^|Float ^.^|30.0176 ^.^|13.4285 ^.^|0.348556 ^.^|0.248431 ^.^|5.0981 ^.^|2.28066 
-^.^|Double ^.^|7.17275 ^.^|5.35921 ^.^|0.177476 ^.^|0.223776 ^.^|2.43639 ^.^|1.82038
+.2+^.^|Eigen ^.^|Float ^.^|29.0721 ^.^|13.0817 ^.^|0.338212 ^.^|0.238993 ^.^|4.93751 ^.^|2.22176 
+^.^|Double ^.^|9.7007 ^.^|5.45126 ^.^|0.198183 ^.^|0.229481 ^.^|3.29507 ^.^|1.85165
 |===========================
