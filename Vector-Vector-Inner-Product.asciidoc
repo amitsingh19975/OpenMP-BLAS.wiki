@@ -43,13 +43,8 @@ dot(v1,v2) = dot(v2,v1)
 
 == OpenMP Algorithm
 
-[NOTE]
-====
-- *n* is the size of the vector
-- *a* and *b* are the vector of size *n*
-- *out* is the pointer to the output
-- *max_threads* is the user-provided thread count
-====
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/simd_loop.png["dot_prod_simd_loop", width=600]
+
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/algorithm.png["dot_prod_algorithm", width=600]
 
 This algorithm has 3 sections:
@@ -58,7 +53,11 @@ This algorithm has 3 sections:
 2. *Sizes between L2 and L3 size*: In this section, we divide the size into the chunk of L1 cache size and the chunks are distributed to different threads. In the end, we apply the algorithm defined in section one to each chunk. + 
 We get higher performance because for each chunk, the L2 cache and L3 cache data are brought to the L1 cache on different cores, and in turn, all the cores are in use, unlike section one, where only one core is in use. This gives a higher utilization rate compared to when one core was in use.
 3. *Sizes greater than L3 size*: Similar to section two, we divide the size into chunks but chunks are of L2 cache size which is an outer loop and apply the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
-==== 
+====
+
+== Finding Tuning Parameters
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters.png["dot_prod_tuning_parameters", width=600]
 
 == Performance
 
