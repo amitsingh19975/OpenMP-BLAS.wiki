@@ -79,10 +79,10 @@ Flops = ( Number of Operations ) / (Time Taken by the Task in nano-seconds)
 
 == Speedup
 
-The speedup tells us how much performance we were able to get when compared to the existing implementation. If it is greater than one then reference implementation is performing worse than the existing implementation and if it is less than one then reference implementation perform better than the existing implementation.
+The speedup tells us how much performance we were able to get when compared to the existing implementation. If it is greater than one then reference implementation is performing better than the existing implementation, otherwise, if it is less than one then reference implementation perform worse than the existing implementation.
 
 ----
-Speedup = ( Flops of existing implementation ) / ( Flops of the reference implementation )
+Speedup = ( Flops of reference implementation ) / ( Flops of the existing implementation )
 ----
 
 
