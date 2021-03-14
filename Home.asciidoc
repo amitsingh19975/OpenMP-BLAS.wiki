@@ -107,4 +107,10 @@ TIP: Peak Performance = Frequency x cores x link:https://en.wikipedia.org/wiki/F
 *Optimization Level* : 3 +
 *C++ Standard* : 20 +
 
+= Library Versions
+
+- Intel MKL: *2020.0.1*
+- Eigen: *3.3.9*
+- OpenBLAS: *0.3.13*
+- BLIS: *0.8.0*
 
