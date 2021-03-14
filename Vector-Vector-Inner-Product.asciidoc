@@ -96,7 +96,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/double_Speedup_log10(openmp).png["dot_prod_double_speedup_log10(openmp)", width=400]
 |============
 
-==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation (semilog plot and sorted)
+==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation (sorted)
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_2^20/float_Speedup_per(openmp).png["dot_prod_float_speedup_per(openmp)", width=400] |
@@ -126,7 +126,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
 
-==== GFlops Vs Size
+==== Performance measurements of `?dot` implementations
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize.png["dot_prod_float_GflopsVsSize", width=400] |
@@ -135,7 +135,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 |============
 
 
-==== GFlops Vs Size(%)
+==== Sorted performance measurements of `?dot` implementations
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_GflopsVsSize_per.png["dot_prod_float_GflopsVsSize_per", width=400] |
@@ -143,7 +143,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_GflopsVsSize_per.png["dot_prod_double_GflopsVsSize_per", width=400]
 |============
 
-==== Speedup with respect to OpenMP Vs Size
+==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup(openmp).png["dot_prod_float_speedup(openmp)", width=400] |
@@ -151,7 +151,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup(openmp).png["dot_prod_double_speedup(openmp)", width=400]
 |============
 
-==== Speedup with respect to OpenMP Vs Size [ Semilogy Plot ]
+==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation [ Semilogy Plot ]
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup_log10(openmp).png["dot_prod_float_speedup(openmp)", width=400] |
@@ -159,7 +159,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup_log10(openmp).png["dot_prod_double_speedup(openmp)", width=400]
 |============
 
-==== Speedup with respect to OpenMP Vs Test(%)
+==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation (sorted)
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/float_Speedup_per(openmp).png["dot_prod_float_speedup_per(openmp)", width=400] |
@@ -169,7 +169,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 .Intersection Points
 |============
-^.^|Implementation ^.^| DataType ^.^| Value 1 [%] ^.^| Value 2 [%]
+^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%]
 
 .2+^.^|Boost.uBLAS ^.^| Float ^.^| 95 ^.^| 2
 ^.^|Double ^.^| 90 ^.^| 0
