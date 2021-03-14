@@ -11,17 +11,16 @@ However, these libraries are limited to the CPU's certain architecture because t
 - Vector-Vector Outer Product
 - Vector-Vector Inner Product
 
-TIP: Benchmarking of the operations will contain the comparison between our architecture agnostic and with the Boost.ublas and highly optimized libraries such as OpenBLAS or BLIS.
-
 == Vector-Vector Inner Product
 
 The vector inner product is an operation that takes the equal length of the sequence and gives the algebraic sum of the product.
 
-Let the length of the vector be `n.`
+Let the length of the vector be `n`
 
-The number of operations = `2n.` +
-
-Time Complexity = `O(n)`
+Number of multiplications = `n` +
+Number of additions = `n - 1` +
+The number of operations = Number of multiplications + Number of additions +
+Therefore, the total number of operations = `2n - 1` +
 
 The result of the inner product is simply a scalar since it is a contraction operation.
 
@@ -29,11 +28,8 @@ The result of the inner product is simply a scalar since it is a contraction ope
 
 The outer product of two vectors is a matrix. If the first vector has a dimension `n` and the second vector has a dimension `m`, then the matrix has the dimension `n x m`.
 
-The number of operations = `2nm.`
-
-For worst case `n` = `m`
-
-Time Complexity = `O(n^2^)`
+The number of operations = (Each element of the first vector) x (Whole second vector)  +
+Therefore, the total number of operations = `n x m` +
 
 == Vector-Matrix Multiplication or Matrix-Vector Multiplication
 
@@ -45,11 +41,10 @@ Let the matrix be of dimension `n x m` and vector be of the length 'm.'
 * Same Layout
 * Different Layout
 
-The number of operations = `2nm.`
-
-For worst case `n` = `m`
-
-Time Complexity = `O(n^2^)`
+Number of multiplications = `n` +
+Number of additions = `n - 1` +
+The number of operations = `m` x ( Number of multiplications + Number of additions ) +
+Therefore, the total number of operations = `m x (2n - 1)` or `n x (2m - 1)` +
 
 == Matrix-Matrix Multiplication
 
@@ -61,11 +56,11 @@ Let the matrix be of dimension `n x k`, and the other matrix is of dimension `k 
 * Same Layout
 * Different Layout
 
-The number of operations = `2nmk.`
+Number of multiplications = `k` +
+Number of additions = `k - 1` +
+The number of operations = `mn` x ( Number of multiplications + Number of additions ) +
+Therefore, the total number of operations = `m x n x (2k - 1)` +
 
-For worst case `n` = `m` = `k`
-
-Time Complexity = `O(n^3^)`
 
 = Performance Metric
 
@@ -107,7 +102,8 @@ TIP: Peak Performance = Frequency x cores x link:https://en.wikipedia.org/wiki/F
 *Peak Performance (FP32)*: 588.8 GFLOPS ( 2.3 x 8 x 32 ) +
 *Peak Performance (FP64)*: 294.4 GFLOPS ( 2.3 x 8 x 16 )
 
-*Compiler* : clang 11.0.0 +
+*Compiler* : Apple clang version 12.0.0 (clang-1200.0.32.29) +
+*Compiler Flags* : -march=native -ffast-math -Xclang -fopenmp +
 *Optimization Level* : 3 +
 *C++ Standard* : 20 +
 
