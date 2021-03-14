@@ -108,11 +108,11 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 |============
 ^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%]
 
-.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 99
-^.^|Double ^.^| 98 ^.^| 97
+.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 96
+^.^|Double ^.^| 99 ^.^| 97
 
-.2+^.^|OpenBLAS ^.^| Float ^.^| 97 ^.^| 95
-^.^|Double ^.^|99 ^.^|67
+.2+^.^|OpenBLAS ^.^| Float ^.^| 99 ^.^| 95
+^.^|Double ^.^|99 ^.^|69
 
 .2+^.^|Eigen ^.^| Float ^.^| 99 ^.^| 95
 ^.^|Double ^.^|99 ^.^|97
@@ -120,8 +120,8 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 .2+^.^|Blis ^.^| Float ^.^| 99 ^.^| 96
 ^.^|Double ^.^|99 ^.^|98
 
-.2+^.^|Intel MKL ^.^| Float ^.^| 50 ^.^| 1
-^.^|Double ^.^|68 ^.^|0
+.2+^.^|Intel MKL ^.^| Float ^.^| 65 ^.^| 3
+^.^|Double ^.^|67 ^.^|2
 |============
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
@@ -171,20 +171,20 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 |============
 ^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%]
 
-.2+^.^|Boost.uBLAS ^.^| Float ^.^| 95 ^.^| 2
-^.^|Double ^.^| 90 ^.^| 0
+.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 3
+^.^|Double ^.^| 99 ^.^| 3
 
-.2+^.^|OpenBLAS ^.^| Float ^.^| 97 ^.^| 4
-^.^|Double ^.^|99 ^.^|38
+.2+^.^|OpenBLAS ^.^| Float ^.^| 99 ^.^| 0
+^.^|Double ^.^|96 ^.^|38
 
-.2+^.^|Eigen ^.^| Float ^.^| 97 ^.^| 14
-^.^|Double ^.^|92 ^.^|1
+.2+^.^|Eigen ^.^| Float ^.^| 99 ^.^| 12
+^.^|Double ^.^|99 ^.^|4
 
-.2+^.^|Blis ^.^| Float ^.^| 97 ^.^| 4
-^.^|Double ^.^|94 ^.^|1
+.2+^.^|Blis ^.^| Float ^.^| 96 ^.^| 1
+^.^|Double ^.^|99 ^.^|2
 
-.2+^.^|Intel MKL ^.^| Float ^.^| 93 ^.^| 2
-^.^|Double ^.^|63 ^.^|2
+.2+^.^|Intel MKL ^.^| Float ^.^| 94 ^.^| 1
+^.^|Double ^.^|73 ^.^|5
 |============
 
 .Metric for Range [ Start : 2, End : 2^20^, Step: 1024 ]
