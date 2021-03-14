@@ -103,7 +103,7 @@ TIP: Peak Performance = Frequency x cores x link:https://en.wikipedia.org/wiki/F
 *Peak Performance (FP64)*: 294.4 GFLOPS ( 2.3 x 8 x 16 )
 
 *Compiler* : Apple clang version 12.0.0 (clang-1200.0.32.29) +
-*Compiler Flags* : -march=native -ffast-math -Xclang -fopenmp +
+*Compiler Flags* : -march=native -ffast-math -Xclang -fopenmp -O3 +
 *Optimization Level* : 3 +
 *C++ Standard* : 20 +
 
