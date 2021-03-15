@@ -57,7 +57,13 @@ We get higher performance because for each chunk, the L2 cache and L3 cache data
 
 == Finding Tuning Parameters
 
-image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters.png["dot_prod_tuning_parameters", width=600]
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters_1.png["dot_prod_tuning_parameters", width=600]
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters_2.png["dot_prod_tuning_parameters", width=600]
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters_3.png["dot_prod_tuning_parameters", width=600]
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters_4.png["dot_prod_tuning_parameters", width=600]
 
 == Performance
 
