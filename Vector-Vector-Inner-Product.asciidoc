@@ -63,6 +63,39 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters_3.png["dot_prod_tuning_parameters", width=600]
 
+.Blocks
+[options="header"]
+|=======================
+|Block   | Size[Float] | Size[Double]
+|B~1~    |16384 (16K)  | 8192 (8K)
+|B~2~    |4096 (4K)    | 2048 (2K)
+|B~3~    |32768 (32K)  | 16384 (16K)
+|=======================
+
+=== Empirical Evidence for B~1~
+|============
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_one_float.png["tuning_block_one", width=400] |
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_one_double.png["tuning_block_one", width=400]
+|============
+
+=== Empirical Evidence for B~2~
+|============
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_two_float.png["tuning_block_two", width=400] |
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_two_double.png["tuning_block_two", width=400]
+|============
+
+=== Empirical Evidence for B~3~
+|============
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_three_float.png["tuning_block_three", width=400] |
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_three_double.png["tuning_block_three", width=400]
+|============
+
 == Performance
 
 === Range [ Start: 2, End: 2^20^, Step: 1024 ]
