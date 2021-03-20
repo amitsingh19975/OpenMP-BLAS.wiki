@@ -17,7 +17,7 @@ Taking the transpose on both sides will not change the result, but it will let u
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
 
-==== Performance measurements of `?dot` implementations
+==== Performance measurements of `?ger` implementations
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/float_GFlopsVsSize.png["outer_prod_float_GflopsVsSize", width=400] |
@@ -26,7 +26,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 |============
 
 
-==== Sorted performance measurements of `?dot` implementations
+==== Sorted performance measurements of `?ger` implementations
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/float_GFlopsVsSize_per.png["outer_prod_float_GflopsVsSize_per", width=400] |
@@ -34,7 +34,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/double_GFlopsVsSize_per.png["outer_prod_double_GflopsVsSize_per", width=400]
 |============
 
-==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation
+==== Comparison of the Boost.uBLAS.Tensor `?ger` implementation
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/float_Speedup.png["outer_prod_float_speedup", width=400] |
@@ -42,7 +42,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/double_Speedup.png["outer_prod_double_speedup", width=400]
 |============
 
-==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation [ Semilogy Plot ]
+==== Comparison of the Boost.uBLAS.Tensor `?ger` implementation [ Semilogy Plot ]
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/float_Speedup_log10.png["outer_prod_float_speedup", width=400] |
@@ -50,7 +50,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/double_Speedup_log10.png["outer_prod_double_speedup", width=400]
 |============
 
-==== Comparison of the Boost.uBLAS.Tensor `?dot` implementation (sorted)
+==== Comparison of the Boost.uBLAS.Tensor `?ger` implementation (sorted)
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/float_Speedup_per.png["dot_prod_float_speedup_per", width=400] |
