@@ -143,22 +143,22 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 .Speedup Summary
 |============
-^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%]
+^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%] ^.^| Speeddown >= 1 [%] ^.^| Speeddown >= 2 [%]
 
-.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 96
-^.^|Double ^.^| 99 ^.^| 97
+.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 96 ^.^| 0 ^.^| 0
+^.^|Double ^.^| 99 ^.^| 97 ^.^| 0 ^.^| 0
 
-.2+^.^|OpenBLAS ^.^| Float ^.^| 99 ^.^| 95
-^.^|Double ^.^|99 ^.^|69
+.2+^.^|OpenBLAS ^.^| Float ^.^| 98 ^.^| 95 ^.^| 0 ^.^| 0
+^.^|Double ^.^|99 ^.^|75 ^.^| 0 ^.^| 0
 
-.2+^.^|Eigen ^.^| Float ^.^| 99 ^.^| 95
-^.^|Double ^.^|99 ^.^|97
+.2+^.^|Eigen ^.^| Float ^.^| 99 ^.^| 96 ^.^| 0 ^.^| 0
+^.^|Double ^.^|99 ^.^|97 ^.^| 0 ^.^| 0
 
-.2+^.^|Blis ^.^| Float ^.^| 99 ^.^| 96
-^.^|Double ^.^|99 ^.^|98
+.2+^.^|Blis ^.^| Float ^.^| 98 ^.^| 96 ^.^| 0 ^.^| 0
+^.^|Double ^.^|99 ^.^|98 ^.^| 0 ^.^| 0
 
-.2+^.^|Intel MKL ^.^| Float ^.^| 65 ^.^| 3
-^.^|Double ^.^|67 ^.^|2
+.2+^.^|Intel MKL ^.^| Float ^.^| 62 ^.^| 0 ^.^| 35 ^.^| 0
+^.^|Double ^.^|88 ^.^|1 ^.^| 9 ^.^| 0
 |============
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
@@ -204,24 +204,24 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/plot_ 16382/double_Speedup_per(openmp).png["dot_prod_double_speedup_per(openmp)", width=400]
 |============
 
-.Intersection Points
+.Speedup Summary
 |============
-^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%]
+^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%] ^.^| Speeddown >= 1 [%] ^.^| Speeddown >= 2 [%]
 
-.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 3
-^.^|Double ^.^| 99 ^.^| 3
+.2+^.^|Boost.uBLAS ^.^| Float ^.^| 99 ^.^| 7 ^.^| 0 ^.^| 0
+^.^|Double ^.^| 99 ^.^| 97 ^.^| 0 ^.^| 0
 
-.2+^.^|OpenBLAS ^.^| Float ^.^| 99 ^.^| 0
-^.^|Double ^.^|96 ^.^|38
+.2+^.^|OpenBLAS ^.^| Float ^.^| 97 ^.^| 6 ^.^| 1 ^.^| 0
+^.^|Double ^.^|99 ^.^|38 ^.^| 3 ^.^| 0
 
-.2+^.^|Eigen ^.^| Float ^.^| 99 ^.^| 12
-^.^|Double ^.^|99 ^.^|4
+.2+^.^|Eigen ^.^| Float ^.^| 99 ^.^| 13 ^.^| 0^.^| 0
+^.^|Double ^.^|99 ^.^|6 ^.^| 0 ^.^| 0
 
-.2+^.^|Blis ^.^| Float ^.^| 96 ^.^| 1
-^.^|Double ^.^|99 ^.^|2
+.2+^.^|Blis ^.^| Float ^.^| 98 ^.^| 1 ^.^| 0 ^.^| 0
+^.^|Double ^.^|99 ^.^|3 ^.^| 0 ^.^| 0
 
-.2+^.^|Intel MKL ^.^| Float ^.^| 94 ^.^| 1
-^.^|Double ^.^|73 ^.^|5
+.2+^.^|Intel MKL ^.^| Float ^.^| 94 ^.^| 5 ^.^| 3 ^.^| 0
+^.^|Double ^.^|71 ^.^|2 ^.^| 26 ^.^| 0
 |============
 
 .Metric for Range [ Start : 2, End : 2^20^, Step: 1024 ]
