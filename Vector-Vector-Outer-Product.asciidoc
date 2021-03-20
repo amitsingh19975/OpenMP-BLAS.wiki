@@ -13,6 +13,10 @@ Taking the transpose on both sides will not change the result, but it will let u
 
 = Algorithm
 
+== Algorithm Mental Image
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/Algo_visual.png["Algo_visual", width=400]
+
 = Performance
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
