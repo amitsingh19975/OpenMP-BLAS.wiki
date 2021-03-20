@@ -11,11 +11,13 @@ Taking the transpose on both sides will not change the result, but it will let u
 `A^T^ = yx^T^`
 ====
 
-= Algorithm
-
-== Algorithm Mental Image
+= Algorithm Mental Image
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/Algo_visual.png["Algo_visual", width=400]
+
+= Algorithm
+
+image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/Algo.png["Algo", width=400]
 
 = Performance
 
