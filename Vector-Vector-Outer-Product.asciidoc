@@ -6,9 +6,9 @@ The outer product is an expansion operation. Two vectors give a matrix containin
 ====
 To minimize the complexity of implementing different layout, we will use the following property: +
 If `A` is the resultant Matrix and `x` and `y` are the vectors then +
-`A = xy^T^` +
+`A = xy^T^ + A` +
 Taking the transpose on both sides will not change the result, but it will let us use the same implementation for both the layout. +
-`A^T^ = yx^T^`
+`A^T^ = yx^T^ + A^T^`
 ====
 
 = Algorithm Mental Image
