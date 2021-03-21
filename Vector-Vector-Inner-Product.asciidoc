@@ -247,9 +247,9 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 ^.^|Double ^.^|9.7007 ^.^|5.45126
 |===========================
 
-.Utilization for Range [ Start : 2, End : 2^20^, Step: 1024 ]
+.Utilization[%] for Range [ Start : 2, End : 2^20^, Step: 1024 ]
 |===========================
-^.^|Implementation ^.^|Data Type ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%)
+^.^|Implementation ^.^|Data Type ^.^|Max Peak Utilization ^.^| Average Peak Utilization
 
 .2+^.^|Boost.uBLAS.tensor ^.^|Float ^.^|14.5989 ^.^|9.29634
 ^.^|Double ^.^|16.6264 ^.^|8.06888
