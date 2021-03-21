@@ -64,7 +64,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/double_Speedup_per.png["dot_prod_double_speedup_per", width=400]
 |============
 
-.Intersection Points
+.Speedup Summary
 |============
 ^.^|Implementation ^.^| DataType ^.^| Speedup >= 1 [%] ^.^| Speedup >= 2 [%]
 
@@ -84,25 +84,69 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 ^.^|Double ^.^|91 ^.^|0
 |============
 
-.Metric for Range [ Start : 32, End : 16382, Step: 32 ]
+.GFLOPS for Range [ Start : 32, End : 16382, Step: 32 ]
 |===========================
-^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS ^.^|Max SpeedUp(Boost.uBLAS.tensor as ref) ^.^|Avg SpeedUp(Boost.uBLAS.tensor as ref) ^.^|Max Peak Utilization (%) ^.^| Average Peak Utilization (%)
+^.^|Implementation ^.^|Data Type ^.^|Max GFLOPS ^.^|Average GFLOPS
 
-.2+^.^|Boost.uBLAS.tensor ^.^|Float ^.^|27.3724 ^.^|4.58021 ^.^|1 ^.^|1 ^.^|4.64884 ^.^|0.777888
-^.^|Double ^.^|11.0359 ^.^|1.79868 ^.^|1 ^.^|1 ^.^|3.7486 ^.^|0.610963
+.2+^.^|Boost.uBLAS.tensor ^.^|Float ^.^|27.3724 ^.^|4.58021
+^.^|Double ^.^|11.0359 ^.^|1.79868
 
-.2+^.^|Boost.uBLAS ^.^|Float ^.^|2.49393 ^.^|1.87318 ^.^|10.9756 ^.^|2.44515 ^.^|0.423561 ^.^|0.318135
-^.^|Double ^.^|1.23106 ^.^|0.937483 ^.^|8.96455 ^.^|1.91862 ^.^|0.418158 ^.^|0.318439
+.2+^.^|Boost.uBLAS ^.^|Float ^.^|2.49393 ^.^|1.87318
+^.^|Double ^.^|1.23106 ^.^|0.937483
 
-.2+^.^|MKL ^.^|Float ^.^|26.6125 ^.^|4.94767 ^.^|1.02855 ^.^|0.92573 ^.^|4.51979 ^.^|0.840297 
-^.^|Double ^.^|10.9415 ^.^|2.00542 ^.^|1.00863 ^.^|0.896909 ^.^|3.71654 ^.^|0.681188
+.2+^.^|MKL ^.^|Float ^.^|26.6125 ^.^|4.94767
+^.^|Double ^.^|10.9415 ^.^|2.00542
 
-.2+^.^|OpenBLAS ^.^|Float ^.^|13.7452 ^.^|3.42835 ^.^|1.99142 ^.^|1.33598 ^.^|2.33444 ^.^|0.582261 
-^.^|Double ^.^|6.6691 ^.^|1.53404 ^.^|1.65478 ^.^|1.17251 ^.^|2.26532 ^.^|0.521072
+.2+^.^|OpenBLAS ^.^|Float ^.^|13.7452 ^.^|3.42835
+^.^|Double ^.^|6.6691 ^.^|1.53404
 
-.2+^.^|Blis ^.^|Float ^.^|8.7358 ^.^|3.52562 ^.^|3.13336 ^.^|1.29912 ^.^|1.48366 ^.^|0.598781 
-^.^|Double ^.^|4.54953 ^.^|1.61389 ^.^|2.42572 ^.^|1.11449 ^.^|1.54536 ^.^|0.548198
+.2+^.^|Blis ^.^|Float ^.^|8.7358 ^.^|3.52562
+^.^|Double ^.^|4.54953 ^.^|1.61389
 
-.2+^.^|Eigen ^.^|Float ^.^|5.24754^.^|1.84399 ^.^|5.21623 ^.^|2.48386 ^.^|0.891227 ^.^|0.313178 
-^.^|Double ^.^|3.12778 ^.^|0.952247 ^.^|3.52834 ^.^|1.88888 ^.^|1.06242 ^.^|0.323453
+.2+^.^|Eigen ^.^|Float ^.^|5.24754 ^.^|1.84399
+^.^|Double ^.^|3.12778 ^.^|0.952247
 |===========================
+
+.Utilization[%] for Range [ Start : 32, End : 16382, Step: 32 ]
+|===========================
+^.^|Implementation ^.^|Data Type ^.^|Max Peak Utilization ^.^| Average Peak Utilization
+
+.2+^.^|Boost.uBLAS.tensor ^.^|Float ^.^|4.64884 ^.^|0.777888
+^.^|Double ^.^|3.7486 ^.^|0.610963
+
+.2+^.^|Boost.uBLAS ^.^|Float ^.^|0.423561 ^.^|0.318135
+^.^|Double ^.^|0.418158 ^.^|0.318439
+
+.2+^.^|MKL ^.^|Float ^.^|4.51979 ^.^|0.840297 
+^.^|Double ^.^|3.71654 ^.^|0.681188
+
+.2+^.^|OpenBLAS ^.^|Float ^.^|2.33444 ^.^|0.582261 
+^.^|Double ^.^|2.26532 ^.^|0.521072
+
+.2+^.^|Blis ^.^|Float ^.^|1.48366 ^.^|0.598781 
+^.^|Double ^.^|1.54536 ^.^|0.548198
+
+.2+^.^|Eigen ^.^|Float ^.^|0.891227 ^.^|0.313178 
+^.^|Double ^.^|1.06242 ^.^|0.323453
+|===========================
+
+.SpeedUp(Boost.uBLAS.tensor) for Range [ Start : 32, End : 16382, Step: 32 ]
+|===========================
+^.^|Implementation ^.^|Data Type ^.^|Max SpeedUp ^.^|Avg SpeedUp
+
+.2+^.^|Boost.uBLAS ^.^|Float ^.^|10.9756 ^.^|2.44515
+^.^|Double ^.^|8.96455 ^.^|1.91862
+
+.2+^.^|MKL ^.^|Float ^.^|1.02855 ^.^|0.92573 
+^.^|Double ^.^|1.00863 ^.^|0.896909
+
+.2+^.^|OpenBLAS ^.^|Float ^.^|1.99142 ^.^|1.33598 
+^.^|Double ^.^|1.65478 ^.^|1.17251
+
+.2+^.^|Blis ^.^|Float ^.^|3.13336 ^.^|1.29912 
+^.^|Double ^.^|2.42572 ^.^|1.11449
+
+.2+^.^|Eigen ^.^|Float ^.^|5.21623 ^.^|2.48386 
+^.^|Double ^.^|3.52834 ^.^|1.88888
+|===========================
+
