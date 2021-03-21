@@ -28,7 +28,7 @@ Let the size of vector `a` be `m` and the number of columns be `n~c~` since we n
 `n~c~ <= L2CacheSize/(m * Size~DataType~) - 1` +
 
 Therefore, the number of threads spawned should be a minimum of the maximum number of processor cores and `n~c~`. +
-`number of threads = min( maxThreads, n~c~)` +
+`number of threads = max(1, min( maxThreads, n~c~))` +
 
 = Performance
 
