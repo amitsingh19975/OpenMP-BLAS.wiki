@@ -25,7 +25,7 @@ Let the size of vector `a` be `m` and the number of columns be `n~c~` since we n
 
 `L2CacheSize = Size~DataType~(Size of matrix + Size of vector a)` +
 `L2CacheSize = Size~DataType~(mn~c~ + m)` +
-`n~c~ = (L2CacheSize - m)/m` +
+`n~c~ = L2CacheSize/(m * Size~DataType~) - 1` +
 
 = Performance
 
