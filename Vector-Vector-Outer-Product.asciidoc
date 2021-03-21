@@ -19,6 +19,14 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_prod
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/outer_product/Algo.png["Algo", width=400]
 
+Here, we decrease the number of threads spawned as the first vector's size increases because of the way we divide the task among the threads. If we have a large number of threads and a column of output matrix and the first vector cannot fit in the cache, it will start to evict using policy `LRU`, due to which if the thread is unable to finish the task and other thread already finished it will evict the data, which will contribute to cache misses.
+
+Let the size of vector `a` be `m` and the number of columns be `n~c~` since we need to fit the output matrix and vector in the L2 cache so that the eviction can be avoided.
+
+`L2CacheSize = Size~DataType~(Size of matrix + Size of vector a)` +
+`L2CacheSize = Size~DataType~(mn~c~ + m)` +
+`n~c~ = (L2CacheSize - m)/m` +
+
 = Performance
 
 === Range [ Start: 32, End: 16382, Step: 32 ] 
