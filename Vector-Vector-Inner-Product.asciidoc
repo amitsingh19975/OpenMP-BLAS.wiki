@@ -72,7 +72,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 |B~3~    | 32768 (32K)  | 16384 (16K)
 |=======================
 
-.Experimental Optimal Block-Size
+.Experimental Optimal Block-Size [Size=2^17^]
 [options="header"]
 |=======================
 |Block   | Size[Float]  | Size[Double]
@@ -81,7 +81,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 |B~3~    | >=30K and <= 40K  | >= 16K and <= 20K 
 |=======================
 
-=== Experimental Optimal Block-Size Search for B~1~
+=== Experimental Optimal Block-Size Search for B~1~ [Size=2^17^]
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_one_float.png["tuning_block_one", width=400] |
@@ -92,7 +92,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 Using both the plots, we can eyeball and see the lower limit around the `8K` for `Single-Precision` and `4K` for `Double-Precision`. We can also see the best possible block size `Single-Precision` and `Double-Precision`, which are `16K` and `8K`, respectively. Blocks cannot be determined using simple formula as they depend on the thread overhead, which may differ from implementation to implementation. The rule of thumb for finding the lower limit is when the number of elements starts to exceed the L~1~ cache, and cache misses to drain the performance, then we need to turn on the threads.
 
-=== Experimental Optimal Block-Size Search for B~2~
+=== Experimental Optimal Block-Size Search for B~2~ [Size=2^17^]
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_two_float.png["tuning_block_two", width=400] |
@@ -102,7 +102,7 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 Here, in the `Single-Precision` plot, the performance starts to decrease after `4K`, which matches our theoretical block size, and goes for the `Double-Precision`, which is around `2K`.
 
-=== Experimental Optimal Block-Size Search for B~3~
+=== Experimental Optimal Block-Size Search for B~3~ [Size=2^17^]
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_three_float.png["tuning_block_three", width=400] |
