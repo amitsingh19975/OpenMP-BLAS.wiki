@@ -52,7 +52,7 @@ This algorithm has 3 sections:
 1. *Sizes less than L1 cache size*: In this section, we only enable SIMD using OpenMP, which gives the best performance, and if parallelism is enabled, we drop in performance due to the overhead of creating threads, and we get the worst performance compared to all the other library.
 2. *Sizes between L2 and L3 size*: In this section, we divide the size into the chunk of L1 cache size and the chunks are distributed to different threads. In the end, we apply the algorithm defined in section one to each chunk. + 
 We get higher performance because for each chunk, the L2 cache and L3 cache data are brought to the L1 cache on different cores, and in turn, all the cores are in use, unlike section one, where only one core is in use. This gives a higher utilization rate compared to when one core was in use.
-3. *Sizes greater than L3 size*: Similar to section two, we divide the size into chunks but chunks are of L2 cache size which is an outer loop and apply the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
+3. *Sizes greater than L3 size*: Like section two, we divide the size into chunks, but chunks are of L2 cache size, which is an outer loop and applies the algorithm in section two to each check of L2 cache size. This is a three-layered loop where the outer loop brings the data into the L3 cache, and then the data from the L2 cache is brought to the L1 cache, but the parallelism is applied to the second loop compared to section two.
 ====
 
 == Finding Tuning Parameters
@@ -63,24 +63,36 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_parameters_3.png["dot_prod_tuning_parameters", width=600]
 
-.Blocks
+.Theoratical Optimal Block-Size
 [options="header"]
 |=======================
-|Block   | Size[Float] | Size[Double]
-|B~1~    |16384 (16K)  | 8192 (8K)
-|B~2~    |4096 (4K)    | 2048 (2K)
-|B~3~    |32768 (32K)  | 16384 (16K)
+|Block   | Size[Float]  | Size[Double]
+|B~1~    | >= 8192 (8K) | >= 4096 (4K)
+|B~2~    | 4096 (4K)    | 2048 (2K)
+|B~3~    | 32768 (32K)  | 16384 (16K)
 |=======================
 
-=== Empirical Evidence for B~1~
+.Experimental Optimal Block-Size
+[options="header"]
+|=======================
+|Block   | Size[Float]  | Size[Double]
+|B~1~    | 16384 (16K)  | 8192 (8K)
+|B~2~    | 4096 (4K)    | 2048 (2K)
+|B~3~    | 32768 (32K)  | 16384 (16K)
+|=======================
+
+=== Experimental Optimal Block-Size Search for B~1~
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_one_float.png["tuning_block_one", width=400] |
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_one_double.png["tuning_block_one", width=400]
+
 |============
 
-=== Empirical Evidence for B~2~
+Using both the plots, we can eyeball and see the lower limit around the `8K` for `Single-Precision` and `4K` for `Double-Precision`. We can also see the best possible block size `Single-Precision` and `Double-Precision`, which are `16K` and `8K`, respectively. Blocks cannot be determined using simple formula as they depend on the thread overhead, which may differ from implementation to implementation. The rule of thumb for finding the lower limit is when the number of elements starts to exceed the L~1~ cache and cache misses to drain the performance, then we need to turn on the threads.
+
+=== Experimental Optimal Block-Size Search for B~2~
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_two_float.png["tuning_block_two", width=400] |
@@ -88,13 +100,17 @@ image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_produc
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_two_double.png["tuning_block_two", width=400]
 |============
 
-=== Empirical Evidence for B~3~
+Here, in the `Single-Precision` plot, the performance starts to decrease after `4K`, which matches our theoretical block size, and goes for the `Double-Precision`, which is around `2K`.
+
+=== Experimental Optimal Block-Size Search for B~3~
 |============
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_three_float.png["tuning_block_three", width=400] |
 
 image:https://github.com/amitsingh19975/OpenMP-BLAS/raw/master/assets/dot_product/tuning_block_three_double.png["tuning_block_three", width=400]
 |============
+
+Here, we also see the same pattern and find the optimal block size of the `Single-Precision` is around `32K`, and `Double-Precision` is around `16K`.
 
 == Performance
 
